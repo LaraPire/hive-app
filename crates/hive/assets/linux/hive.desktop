@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Hive
+Name[fa]=Hive
+Comment=Local development environment manager
+Comment[fa]=مدیریت محیط توسعه محلی
+Exec=hive
+Icon=hive
+Terminal=false
+Categories=Development;

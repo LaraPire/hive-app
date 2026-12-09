@@ -1,0 +1,28 @@
+[workspace]
+resolver = "3"
+members = ["crates/hive-core", "crates/hive"]
+default-members = ["crates/hive-core", "crates/hive"]
+
+[workspace.package]
+edition = "2024"
+license = "MIT"
+authors = ["Arshia Mohammadi <itarrshia@gmail.com>"]
+repository = "https://github.com/HiveSoft/hive-app"
+
+# Cargo does not inherit [patch.crates-io] from dependencies. These entries must stay on the
+# same git URL and rev as the `rune` dependency in crates/hive/Cargo.toml.
+[patch.crates-io]
+wgpu-hal = { git = "https://github.com/anomalyco/rune", rev = "4a323ffa71859efd841d98f34b5328d99d78b5db" }
+naga = { git = "https://github.com/anomalyco/rune", rev = "4a323ffa71859efd841d98f34b5328d99d78b5db" }
+winit = { git = "https://github.com/anomalyco/rune", rev = "4a323ffa71859efd841d98f34b5328d99d78b5db" }
+sctk-adwaita = { git = "https://github.com/anomalyco/rune", rev = "4a323ffa71859efd841d98f34b5328d99d78b5db" }
+parley_engine = { git = "https://github.com/anomalyco/rune", rev = "4a323ffa71859efd841d98f34b5328d99d78b5db" }
+accesskit_windows = { git = "https://github.com/anomalyco/rune", rev = "4a323ffa71859efd841d98f34b5328d99d78b5db" }
+accesskit_atspi_common = { git = "https://github.com/anomalyco/rune", rev = "4a323ffa71859efd841d98f34b5328d99d78b5db" }
+accesskit_unix = { git = "https://github.com/anomalyco/rune", rev = "4a323ffa71859efd841d98f34b5328d99d78b5db" }
+accesskit_macos = { git = "https://github.com/anomalyco/rune", rev = "4a323ffa71859efd841d98f34b5328d99d78b5db" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = true

@@ -1,0 +1,31 @@
+[package]
+name = "hive"
+version = "0.1.0"
+description = "Hive - local development environment manager, built with Rust and Rune"
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "hive"
+path = "src/main.rs"
+
+[dependencies]
+hive-core = { path = "../hive-core" }
+rune = { git = "https://github.com/anomalyco/rune", rev = "4a323ffa71859efd841d98f34b5328d99d78b5db" }
+rune-kit = { git = "https://github.com/anomalyco/rune", rev = "4a323ffa71859efd841d98f34b5328d99d78b5db", default-features = false }
+serde_json = "1"
+tokio = { version = "1.52.3", features = ["rt-multi-thread", "time"] }
+
+[package.metadata.deb]
+name = "hive"
+maintainer = "Arshia Mohammadi <itarrshia@gmail.com>"
+section = "devel"
+priority = "optional"
+depends = "$auto, libvulkan1, libxkbcommon0"
+extended-description = "Hive creates, runs and manages local PHP, WordPress, Node.js and static projects, with Docker and public tunnels. Written entirely in Rust with the Rune GUI framework."
+assets = [
+    ["target/release/hive", "usr/bin/", "755"],
+    ["assets/linux/hive.desktop", "usr/share/applications/", "644"],
+]
